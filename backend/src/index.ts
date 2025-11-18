@@ -16,8 +16,8 @@ const NODE_ENV = process.env.NODE_ENV || 'development';
 
 // Validar API Key
 if (!GEMINI_API_KEY) {
-  console.error('❌ ERROR: GEMINI_API_KEY no está configurada en el archivo .env');
-  console.error('📝 Obtén tu API key en: https://makersuite.google.com/app/apikey');
+  console.error('ERROR: GEMINI_API_KEY no está configurada en el archivo .env');
+  console.error('Obtén tu API key en: https://makersuite.google.com/app/apikey');
   process.exit(1);
 }
 
@@ -52,8 +52,8 @@ app.use('/api', apiRoutes);
 // Ruta raíz
 app.get('/', (req: Request, res: Response) => {
   res.json({
-    message: '🤖 Nummofi AI Backend - Servidor funcionando',
-    version: '1.0.0',
+    message: 'Nummofi AI Backend - Servidor funcionando',
+    version: '1.0.3',
     status: 'active',
     endpoints: {
       info: '/api/info',
@@ -61,7 +61,7 @@ app.get('/', (req: Request, res: Response) => {
       analyze: 'POST /api/analyze',
       prompt: 'POST /api/prompt'
     },
-    documentation: 'https://github.com/tu-usuario/nummofi-backend'
+    documentation: 'https://github.com/DIvergenteNM/nummofi_ia'
   });
 });
 
@@ -86,15 +86,15 @@ app.use((err: Error, req: Request, res: Response, next: NextFunction) => {
 // Iniciar servidor
 app.listen(PORT, () => {
   console.log('');
-  console.log('🚀 ========================================');
-  console.log(`🤖 Nummofi AI Backend`);
-  console.log(`📡 Servidor ejecutándose en puerto ${PORT}`);
-  console.log(`🌍 URL: http://localhost:${PORT}`);
-  console.log(`🔧 Entorno: ${NODE_ENV}`);
-  console.log(`🧠 Modelo: ${GEMINI_MODEL}`);
-  console.log('🚀 ========================================');
+  console.log(' ========================================');
+  console.log(` Nummofi AI Backend`);
+  console.log(` Servidor ejecutándose en puerto ${PORT}`);
+  console.log(` URL: http://localhost:${PORT}`);
+  console.log(` Entorno: ${NODE_ENV}`);
+  console.log(` Modelo: ${GEMINI_MODEL}`);
+  console.log(' ========================================');
   console.log('');
-  console.log('📋 Endpoints disponibles:');
+  console.log(' Endpoints disponibles:');
   console.log(`   GET  http://localhost:${PORT}/api/info`);
   console.log(`   GET  http://localhost:${PORT}/api/health`);
   console.log(`   POST http://localhost:${PORT}/api/analyze`);
